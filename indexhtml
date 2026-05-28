@@ -1,0 +1,1062 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SIPSE Mudanzas — Precio fijo, sin sorpresas. Buenos Aires.</title>
+<meta name="description" content="Mudanzas en CABA y GBA con precio fijo total. Chofer + ayudantes incluidos. Instalación de aires, electricidad y más. Presupuesto gratis.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=Instrument+Sans:wght@300;400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --black: #0c0b09;
+  --white: #f7f3ec;
+  --cream: #ede8df;
+  --orange: #e8521a;
+  --orange-2: #ff6b2b;
+  --orange-pale: #fff0e8;
+  --gray: #2a2620;
+  --gray-2: #3d3830;
+  --muted: #8a8070;
+  --border: rgba(255,255,255,0.09);
+  --border-light: rgba(0,0,0,0.09);
+  --green: #1a7a4a;
+}
+
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Instrument Sans', sans-serif;
+  background: var(--black);
+  color: var(--white);
+  overflow-x: hidden;
+  cursor: default;
+}
+
+/* ─── NOISE TEXTURE ─── */
+body::before {
+  content: '';
+  position: fixed; inset: 0; z-index: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+  background-size: 200px 200px;
+  pointer-events: none; opacity: 0.4;
+}
+
+/* ─── NAV ─── */
+.nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  padding: 20px 48px;
+  display: flex; align-items: center; justify-content: space-between;
+  background: linear-gradient(to bottom, rgba(12,11,9,0.96) 0%, transparent 100%);
+}
+.logo {
+  font-family: 'Syne', sans-serif; font-weight: 800;
+  font-size: 22px; letter-spacing: 0.05em;
+  color: var(--white);
+}
+.logo span { color: var(--orange); }
+.nav-right { display: flex; align-items: center; gap: 20px; }
+.nav-tel {
+  font-size: 13px; color: var(--muted);
+  font-family: 'Instrument Sans', sans-serif;
+}
+.btn-nav {
+  padding: 10px 22px; border-radius: 2px;
+  background: var(--orange); color: var(--white);
+  font-family: 'Syne', sans-serif; font-weight: 600;
+  font-size: 13px; text-decoration: none;
+  transition: background .2s, transform .1s;
+  display: inline-flex; align-items: center; gap: 6px;
+  white-space: nowrap;
+}
+.btn-nav:hover { background: var(--orange-2); transform: translateY(-1px); }
+
+/* ─── HERO ─── */
+.hero {
+  min-height: 100vh;
+  display: grid; grid-template-columns: 1fr 1fr;
+  align-items: center;
+  padding: 120px 48px 80px;
+  position: relative; overflow: hidden;
+  gap: 60px;
+}
+.hero::after {
+  content: '';
+  position: absolute; bottom: 0; left: 0; right: 0; height: 1px;
+  background: linear-gradient(to right, transparent, var(--border), transparent);
+}
+
+.hero-glow {
+  position: absolute; top: -10%; right: -5%;
+  width: 55vw; height: 55vw;
+  background: radial-gradient(circle at 60% 40%, rgba(232,82,26,0.14) 0%, transparent 65%);
+  pointer-events: none;
+}
+
+.hero-left { position: relative; z-index: 1; }
+
+.hero-tag {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 6px 14px; border-radius: 2px;
+  border: 1px solid rgba(232,82,26,0.3);
+  background: rgba(232,82,26,0.08);
+  font-size: 11px; font-weight: 500; letter-spacing: 0.12em;
+  text-transform: uppercase; color: var(--orange);
+  margin-bottom: 28px;
+}
+.hero-tag::before {
+  content: ''; width: 6px; height: 6px; border-radius: 50%;
+  background: var(--orange);
+  animation: pulse 2s infinite;
+}
+@keyframes pulse {
+  0%,100% { opacity:1; transform:scale(1); }
+  50% { opacity:0.5; transform:scale(0.8); }
+}
+
+.hero-title {
+  font-family: 'Syne', sans-serif; font-weight: 800;
+  font-size: clamp(48px, 5.5vw, 80px);
+  line-height: 1.0; letter-spacing: -0.02em;
+  margin-bottom: 28px;
+}
+.hero-title em {
+  font-family: 'Instrument Serif', serif;
+  font-style: italic; font-weight: 400;
+  color: var(--orange);
+}
+
+.hero-sub {
+  font-size: 17px; font-weight: 300; line-height: 1.65;
+  color: rgba(247,243,236,0.65); max-width: 440px;
+  margin-bottom: 40px;
+}
+
+.hero-cta-row { display: flex; gap: 14px; align-items: center; flex-wrap: wrap; }
+
+.btn-primary {
+  padding: 16px 32px; border-radius: 2px;
+  background: var(--orange); color: var(--white);
+  font-family: 'Syne', sans-serif; font-weight: 700;
+  font-size: 15px; text-decoration: none;
+  display: inline-flex; align-items: center; gap: 8px;
+  transition: background .2s, transform .15s, box-shadow .2s;
+  box-shadow: 0 4px 24px rgba(232,82,26,0.3);
+  border: none; cursor: pointer;
+}
+.btn-primary:hover {
+  background: var(--orange-2); transform: translateY(-2px);
+  box-shadow: 0 8px 32px rgba(232,82,26,0.4);
+}
+.btn-secondary {
+  padding: 16px 28px; border-radius: 2px;
+  background: transparent; color: var(--white);
+  border: 1px solid var(--border);
+  font-family: 'Syne', sans-serif; font-weight: 600;
+  font-size: 15px; text-decoration: none;
+  transition: border-color .2s, color .2s;
+  display: inline-flex; align-items: center; gap: 8px;
+  cursor: pointer;
+}
+.btn-secondary:hover { border-color: var(--orange); color: var(--orange); }
+
+.hero-trust {
+  margin-top: 40px; display: flex; align-items: center; gap: 20px;
+  flex-wrap: wrap;
+}
+.trust-item {
+  display: flex; align-items: center; gap: 8px;
+  font-size: 13px; color: var(--muted);
+}
+.trust-item strong { color: var(--white); font-weight: 500; }
+.trust-sep { color: var(--border); }
+
+/* Hero right — precio card */
+.hero-right { position: relative; z-index: 1; }
+
+.precio-card {
+  background: rgba(247,243,236,0.04);
+  border: 1px solid var(--border);
+  border-radius: 4px; padding: 36px;
+  position: relative; overflow: hidden;
+}
+.precio-card::before {
+  content: '';
+  position: absolute; top: 0; left: 0; right: 0; height: 2px;
+  background: linear-gradient(to right, var(--orange), var(--orange-2));
+}
+.precio-card-label {
+  font-size: 11px; font-weight: 600; letter-spacing: 0.12em;
+  text-transform: uppercase; color: var(--orange);
+  margin-bottom: 20px;
+}
+.precio-card h3 {
+  font-family: 'Syne', sans-serif; font-weight: 700;
+  font-size: 20px; margin-bottom: 8px;
+}
+.precio-card p {
+  font-size: 13px; color: var(--muted); margin-bottom: 24px; line-height: 1.6;
+}
+.precio-range {
+  font-family: 'Syne', sans-serif; font-weight: 800;
+  font-size: clamp(32px, 4vw, 48px); color: var(--orange);
+  letter-spacing: -0.02em; margin-bottom: 6px;
+}
+.precio-desc {
+  font-size: 13px; color: var(--muted); margin-bottom: 24px;
+}
+.precio-includes {
+  display: flex; flex-direction: column; gap: 10px;
+  margin-bottom: 28px;
+}
+.inc-item {
+  display: flex; align-items: center; gap: 10px;
+  font-size: 14px;
+}
+.inc-check {
+  width: 20px; height: 20px; border-radius: 50%;
+  background: rgba(26,122,74,0.2); border: 1px solid rgba(26,122,74,0.4);
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0; font-size: 11px;
+}
+.precio-note {
+  font-size: 12px; color: var(--muted);
+  padding-top: 20px; border-top: 1px solid var(--border);
+  font-style: italic;
+}
+
+/* ─── DIFFERENTIATOR STRIP ─── */
+.diff-strip {
+  background: var(--orange);
+  padding: 20px 48px;
+  display: flex; align-items: center; justify-content: center;
+  gap: 0; overflow: hidden; position: relative;
+}
+.diff-marquee {
+  display: flex; gap: 48px; align-items: center;
+  animation: marquee 25s linear infinite;
+  white-space: nowrap;
+}
+.diff-marquee span {
+  font-family: 'Syne', sans-serif; font-weight: 700;
+  font-size: 13px; letter-spacing: 0.1em; text-transform: uppercase;
+  color: rgba(255,255,255,0.9);
+}
+.diff-dot {
+  width: 4px; height: 4px; border-radius: 50%;
+  background: rgba(255,255,255,0.5); flex-shrink: 0;
+}
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+/* ─── DIFERENCIADOR PRECIO FIJO ─── */
+.section-precio {
+  padding: 100px 48px;
+  display: grid; grid-template-columns: 1fr 1fr; gap: 80px;
+  align-items: center; position: relative;
+}
+.section-label {
+  font-size: 11px; font-weight: 600; letter-spacing: 0.14em;
+  text-transform: uppercase; color: var(--orange);
+  margin-bottom: 16px;
+}
+.section-title {
+  font-family: 'Syne', sans-serif; font-weight: 800;
+  font-size: clamp(36px, 4vw, 56px);
+  line-height: 1.05; letter-spacing: -0.02em;
+  margin-bottom: 20px;
+}
+.section-title em {
+  font-family: 'Instrument Serif', serif;
+  font-style: italic; color: var(--orange); font-weight: 400;
+}
+.section-body {
+  font-size: 16px; font-weight: 300; line-height: 1.7;
+  color: rgba(247,243,236,0.65); margin-bottom: 32px;
+}
+
+.comparativa {
+  border: 1px solid var(--border); border-radius: 4px; overflow: hidden;
+}
+.comp-header {
+  display: grid; grid-template-columns: 2fr 1fr 1fr 1fr;
+  background: rgba(255,255,255,0.03);
+  padding: 12px 20px;
+  font-size: 11px; font-weight: 600; letter-spacing: 0.1em;
+  text-transform: uppercase; color: var(--muted);
+}
+.comp-row {
+  display: grid; grid-template-columns: 2fr 1fr 1fr 1fr;
+  padding: 16px 20px;
+  border-top: 1px solid var(--border);
+  align-items: center;
+  transition: background .15s;
+}
+.comp-row:hover { background: rgba(255,255,255,0.02); }
+.comp-row.highlight { background: rgba(232,82,26,0.06); border-color: rgba(232,82,26,0.2); }
+.comp-empresa { font-size: 14px; font-weight: 500; }
+.comp-empresa small { display: block; font-size: 11px; color: var(--muted); font-weight: 400; margin-top: 2px; }
+.comp-val {
+  font-size: 13px; font-weight: 500; text-align: center;
+}
+.tag-fijo {
+  display: inline-block; padding: 3px 8px;
+  background: rgba(26,122,74,0.15); border: 1px solid rgba(26,122,74,0.35);
+  border-radius: 2px; font-size: 11px; color: #4caf79;
+  font-weight: 600;
+}
+.tag-variable {
+  display: inline-block; padding: 3px 8px;
+  background: rgba(231,76,60,0.1); border: 1px solid rgba(231,76,60,0.3);
+  border-radius: 2px; font-size: 11px; color: #e74c3c;
+  font-weight: 600;
+}
+.tag-sipse {
+  display: inline-block; padding: 3px 8px;
+  background: rgba(232,82,26,0.15); border: 1px solid rgba(232,82,26,0.4);
+  border-radius: 2px; font-size: 11px; color: var(--orange);
+  font-weight: 700;
+}
+
+/* ─── SERVICIOS ─── */
+.section-servicios {
+  padding: 100px 48px;
+  background: rgba(255,255,255,0.015);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+.servicios-intro {
+  max-width: 560px; margin-bottom: 60px;
+}
+.servicios-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px;
+  background: var(--border); border-radius: 4px; overflow: hidden;
+}
+.srv-card {
+  background: var(--black); padding: 36px 32px;
+  transition: background .2s;
+  position: relative; overflow: hidden;
+}
+.srv-card::after {
+  content: '';
+  position: absolute; bottom: 0; left: 0; right: 0; height: 2px;
+  background: var(--orange); transform: scaleX(0);
+  transition: transform .3s; transform-origin: left;
+}
+.srv-card:hover { background: rgba(232,82,26,0.04); }
+.srv-card:hover::after { transform: scaleX(1); }
+.srv-card.featured {
+  background: rgba(232,82,26,0.07);
+  border: 1px solid rgba(232,82,26,0.2);
+}
+.srv-card.featured::after { transform: scaleX(1); }
+.srv-icon { font-size: 32px; margin-bottom: 20px; display: block; }
+.srv-title {
+  font-family: 'Syne', sans-serif; font-weight: 700;
+  font-size: 18px; margin-bottom: 10px;
+}
+.srv-desc { font-size: 14px; color: var(--muted); line-height: 1.6; }
+.srv-badge {
+  display: inline-block; margin-top: 12px;
+  padding: 3px 10px; border-radius: 2px;
+  background: rgba(232,82,26,0.12); border: 1px solid rgba(232,82,26,0.3);
+  font-size: 11px; color: var(--orange); font-weight: 600;
+  letter-spacing: 0.05em;
+}
+
+/* ─── LLAVE EN MANO ─── */
+.section-llave {
+  padding: 100px 48px;
+  display: grid; grid-template-columns: 1fr 1fr; gap: 80px;
+  align-items: center;
+}
+.llave-visual {
+  background: rgba(255,255,255,0.03);
+  border: 1px solid var(--border); border-radius: 4px;
+  padding: 40px; position: relative;
+}
+.llave-visual::before {
+  content: 'SOLO NOSOTROS';
+  position: absolute; top: -12px; left: 28px;
+  background: var(--orange); color: var(--white);
+  font-family: 'Syne', sans-serif; font-weight: 700;
+  font-size: 10px; letter-spacing: 0.15em; padding: 4px 12px;
+  border-radius: 2px;
+}
+.llave-steps {
+  display: flex; flex-direction: column; gap: 0;
+}
+.llave-step {
+  display: flex; align-items: flex-start; gap: 16px;
+  padding: 20px 0; border-bottom: 1px solid var(--border);
+}
+.llave-step:last-child { border-bottom: none; padding-bottom: 0; }
+.llave-num {
+  font-family: 'Syne', sans-serif; font-weight: 800;
+  font-size: 11px; color: var(--orange); letter-spacing: 0.1em;
+  min-width: 28px; padding-top: 2px;
+}
+.llave-step-title { font-weight: 600; font-size: 15px; margin-bottom: 4px; }
+.llave-step-desc { font-size: 13px; color: var(--muted); line-height: 1.5; }
+
+/* ─── SOCIAL PROOF ─── */
+.section-prueba {
+  padding: 100px 48px;
+  background: rgba(255,255,255,0.015);
+  border-top: 1px solid var(--border);
+}
+.prueba-header {
+  display: flex; align-items: flex-end; justify-content: space-between;
+  margin-bottom: 60px; flex-wrap: wrap; gap: 20px;
+}
+.google-badge {
+  display: flex; align-items: center; gap: 12px;
+  padding: 14px 24px;
+  border: 1px solid var(--border); border-radius: 4px;
+  background: rgba(255,255,255,0.03);
+}
+.google-stars { font-size: 20px; letter-spacing: 2px; }
+.google-score {
+  font-family: 'Syne', sans-serif; font-weight: 800; font-size: 32px;
+}
+.google-label { font-size: 12px; color: var(--muted); margin-top: 2px; }
+
+.reviews-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px;
+}
+.review-card {
+  background: rgba(255,255,255,0.03); border: 1px solid var(--border);
+  border-radius: 4px; padding: 28px;
+  transition: border-color .2s, transform .2s;
+}
+.review-card:hover { border-color: rgba(232,82,26,0.3); transform: translateY(-3px); }
+.review-stars { font-size: 14px; letter-spacing: 2px; margin-bottom: 14px; color: #f39c12; }
+.review-text {
+  font-family: 'Instrument Serif', serif; font-style: italic;
+  font-size: 16px; line-height: 1.6; margin-bottom: 20px;
+  color: rgba(247,243,236,0.85);
+}
+.review-author { font-size: 13px; font-weight: 600; }
+.review-zona { font-size: 12px; color: var(--muted); margin-top: 2px; }
+
+.stats-row {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px;
+  background: var(--border); border-radius: 4px; overflow: hidden;
+  margin-top: 60px;
+}
+.stat-box {
+  background: var(--black); padding: 32px 28px;
+  text-align: center;
+}
+.stat-num {
+  font-family: 'Syne', sans-serif; font-weight: 800;
+  font-size: 44px; color: var(--orange); letter-spacing: -0.02em;
+  line-height: 1;
+}
+.stat-label { font-size: 13px; color: var(--muted); margin-top: 8px; }
+
+/* ─── ZONAS ─── */
+.section-zonas {
+  padding: 100px 48px;
+  border-top: 1px solid var(--border);
+}
+.zonas-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 16px; margin-top: 48px;
+}
+.zona-pill {
+  padding: 20px 24px; border: 1px solid var(--border); border-radius: 4px;
+  transition: border-color .2s, background .2s;
+  cursor: default;
+}
+.zona-pill:hover { border-color: var(--orange); background: rgba(232,82,26,0.04); }
+.zona-name { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 16px; margin-bottom: 4px; }
+.zona-detail { font-size: 12px; color: var(--muted); line-height: 1.5; }
+
+/* ─── PRESUPUESTO FORM ─── */
+.section-form {
+  padding: 100px 48px;
+  background: var(--gray);
+  border-top: 1px solid var(--border);
+}
+.form-wrapper {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: start;
+}
+.form-left h2 {
+  font-family: 'Syne', sans-serif; font-weight: 800;
+  font-size: clamp(36px, 4vw, 52px); line-height: 1.05;
+  letter-spacing: -0.02em; margin-bottom: 20px;
+}
+.form-left h2 em {
+  font-family: 'Instrument Serif', serif;
+  font-style: italic; color: var(--orange); font-weight: 400;
+}
+.form-left p { font-size: 16px; color: var(--muted); line-height: 1.7; margin-bottom: 32px; }
+.response-promise {
+  display: flex; align-items: center; gap: 10px;
+  font-size: 13px; color: var(--white);
+  padding: 14px 20px; border-radius: 4px;
+  background: rgba(26,122,74,0.1); border: 1px solid rgba(26,122,74,0.25);
+}
+
+.form-card {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid var(--border); border-radius: 4px; padding: 36px;
+}
+.form-group { margin-bottom: 20px; }
+.form-group label {
+  display: block; font-size: 11px; font-weight: 600;
+  text-transform: uppercase; letter-spacing: 0.1em;
+  color: var(--muted); margin-bottom: 8px;
+}
+.form-input {
+  width: 100%; padding: 13px 16px;
+  background: rgba(255,255,255,0.05); border: 1px solid var(--border);
+  border-radius: 2px; color: var(--white);
+  font-family: 'Instrument Sans', sans-serif; font-size: 15px;
+  outline: none; transition: border-color .2s;
+}
+.form-input:focus { border-color: var(--orange); }
+.form-input::placeholder { color: var(--muted); }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.btn-form {
+  width: 100%; padding: 16px; border-radius: 2px;
+  background: var(--orange); color: var(--white); border: none;
+  font-family: 'Syne', sans-serif; font-weight: 700; font-size: 16px;
+  cursor: pointer; transition: background .2s, transform .1s;
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+  box-shadow: 0 4px 24px rgba(232,82,26,0.35);
+}
+.btn-form:hover { background: var(--orange-2); transform: translateY(-1px); }
+.form-note {
+  text-align: center; font-size: 12px; color: var(--muted);
+  margin-top: 14px;
+}
+.wa-alt {
+  margin-top: 20px; padding-top: 20px; border-top: 1px solid var(--border);
+  text-align: center; font-size: 13px; color: var(--muted);
+}
+.wa-alt a {
+  color: var(--orange); text-decoration: none; font-weight: 600;
+}
+.wa-alt a:hover { text-decoration: underline; }
+
+/* ─── URGENCY BANNER ─── */
+.urgency-bar {
+  background: rgba(232,82,26,0.1);
+  border: 1px solid rgba(232,82,26,0.25);
+  border-radius: 4px; padding: 16px 24px;
+  margin-bottom: 32px;
+  display: flex; align-items: center; gap: 12px;
+  font-size: 14px;
+}
+.urgency-bar strong { color: var(--orange); font-weight: 700; }
+
+/* ─── FAQ ─── */
+.section-faq {
+  padding: 100px 48px;
+  border-top: 1px solid var(--border);
+  display: grid; grid-template-columns: 1fr 1.6fr; gap: 80px; align-items: start;
+}
+.faq-list { display: flex; flex-direction: column; gap: 0; }
+.faq-item {
+  border-bottom: 1px solid var(--border);
+}
+.faq-q {
+  padding: 20px 0; cursor: pointer;
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 16px;
+  font-family: 'Syne', sans-serif; font-weight: 600; font-size: 15px;
+  transition: color .2s;
+}
+.faq-q:hover { color: var(--orange); }
+.faq-icon {
+  font-size: 20px; color: var(--muted); flex-shrink: 0;
+  transition: transform .3s, color .2s;
+}
+.faq-item.open .faq-icon { transform: rotate(45deg); color: var(--orange); }
+.faq-a {
+  max-height: 0; overflow: hidden; transition: max-height .35s ease, padding .35s;
+  font-size: 14px; color: var(--muted); line-height: 1.7;
+  padding: 0;
+}
+.faq-item.open .faq-a { max-height: 300px; padding-bottom: 20px; }
+
+/* ─── FOOTER ─── */
+footer {
+  padding: 48px;
+  border-top: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: space-between;
+  flex-wrap: wrap; gap: 20px;
+}
+.footer-logo {
+  font-family: 'Syne', sans-serif; font-weight: 800; font-size: 20px;
+}
+.footer-logo span { color: var(--orange); }
+.footer-links { display: flex; gap: 24px; }
+.footer-links a {
+  font-size: 13px; color: var(--muted); text-decoration: none;
+  transition: color .2s;
+}
+.footer-links a:hover { color: var(--white); }
+.footer-copy { font-size: 12px; color: var(--muted); }
+
+/* ─── ANIMATIONS ─── */
+.reveal {
+  opacity: 0; transform: translateY(24px);
+  transition: opacity .7s ease, transform .7s ease;
+}
+.reveal.visible { opacity: 1; transform: none; }
+.reveal-delay-1 { transition-delay: 0.1s; }
+.reveal-delay-2 { transition-delay: 0.2s; }
+.reveal-delay-3 { transition-delay: 0.3s; }
+
+/* ─── TOAST ─── */
+.toast {
+  position: fixed; bottom: 28px; right: 28px; z-index: 999;
+  padding: 16px 24px; border-radius: 4px;
+  background: #1a7a4a; border: 1px solid rgba(26,122,74,0.5);
+  font-family: 'Syne', sans-serif; font-weight: 600; font-size: 14px;
+  transform: translateY(80px); opacity: 0;
+  transition: all .4s; pointer-events: none;
+}
+.toast.show { transform: none; opacity: 1; }
+
+/* ─── MOBILE ─── */
+@media (max-width: 900px) {
+  .nav { padding: 16px 24px; }
+  .nav-tel { display: none; }
+  .hero { grid-template-columns: 1fr; padding: 100px 24px 60px; gap: 40px; }
+  .hero-right { order: -1; }
+  .section-precio { grid-template-columns: 1fr; padding: 60px 24px; gap: 40px; }
+  .section-servicios { padding: 60px 24px; }
+  .servicios-grid { grid-template-columns: 1fr; }
+  .section-llave { grid-template-columns: 1fr; padding: 60px 24px; gap: 40px; }
+  .section-prueba { padding: 60px 24px; }
+  .reviews-grid { grid-template-columns: 1fr; }
+  .stats-row { grid-template-columns: 1fr 1fr; }
+  .section-zonas { padding: 60px 24px; }
+  .section-form { padding: 60px 24px; }
+  .form-wrapper { grid-template-columns: 1fr; gap: 40px; }
+  .form-row { grid-template-columns: 1fr; }
+  .section-faq { grid-template-columns: 1fr; padding: 60px 24px; gap: 40px; }
+  .diff-strip { padding: 16px 24px; }
+  footer { padding: 32px 24px; }
+  .comp-header, .comp-row { font-size: 11px; padding: 10px 12px; }
+  .prueba-header { flex-direction: column; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav">
+  <div class="logo">SIPSE<span>.</span></div>
+  <div class="nav-right">
+    <span class="nav-tel">📞 11 XXXX-XXXX</span>
+    <a href="https://wa.me/5491100000000?text=Hola,%20quiero%20un%20presupuesto" target="_blank" class="btn-nav">Presupuesto gratis →</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-glow"></div>
+  <div class="hero-left reveal">
+    <div class="hero-tag">CABA · GBA · Interior</div>
+    <h1 class="hero-title">
+      Tu mudanza,<br>
+      <em>sin roturas,</em><br>
+      sin sorpresas.
+    </h1>
+    <p class="hero-sub">
+      Embalamos, trasladamos, montamos los muebles e instalamos el aire acondicionado. Todo con un solo llamado. Precio fijo total — sabés cuánto pagás antes de empezar.
+    </p>
+    <div class="hero-cta-row">
+      <a href="https://wa.me/5491100000000?text=Hola,%20quiero%20un%20presupuesto%20para%20mudanza" target="_blank" class="btn-primary">📱 Presupuesto gratis</a>
+      <a href="#servicios" class="btn-secondary">Ver servicios ↓</a>
+    </div>
+    <div class="hero-trust">
+      <div class="trust-item">⭐ <strong>4.9</strong> en Google</div>
+      <span class="trust-sep">·</span>
+      <div class="trust-item"><strong>+2.400</strong> mudanzas</div>
+      <span class="trust-sep">·</span>
+      <div class="trust-item"><strong>10 años</strong> de experiencia</div>
+    </div>
+  </div>
+
+  <div class="hero-right reveal reveal-delay-2">
+    <div class="precio-card">
+      <div class="precio-card-label">Precio fijo total · Sin costos ocultos</div>
+      <h3>Mudanza completa</h3>
+      <p>1 camión + chofer + 2 ayudantes. Todo el trabajo, sin cargos extra.</p>
+      <div class="precio-range">$521.000 — $641.000</div>
+      <div class="precio-desc">Según distancia y volumen. Confirmado antes de empezar.</div>
+      <div class="precio-includes">
+        <div class="inc-item"><div class="inc-check">✓</div>Chofer profesional incluido</div>
+        <div class="inc-item"><div class="inc-check">✓</div>2 ayudantes incluidos</div>
+        <div class="inc-item"><div class="inc-check">✓</div>Carga y descarga</div>
+        <div class="inc-item"><div class="inc-check">✓</div>Sin cargo por hora extra</div>
+        <div class="inc-item"><div class="inc-check">✓</div>Responsabilidad civil</div>
+      </div>
+      <a href="https://wa.me/5491100000000?text=Hola,%20quiero%20un%20presupuesto" target="_blank" class="btn-primary" style="width:100%; justify-content:center;">Quiero este servicio →</a>
+      <p class="precio-note">Respondemos en menos de 2 horas en horario de atención.</p>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="diff-strip">
+  <div class="diff-marquee">
+    <span>PRECIO FIJO TOTAL</span><div class="diff-dot"></div>
+    <span>SIN SORPRESAS</span><div class="diff-dot"></div>
+    <span>10 AÑOS DE EXPERIENCIA</span><div class="diff-dot"></div>
+    <span>INSTALACIÓN DE AIRES</span><div class="diff-dot"></div>
+    <span>CABA Y CONURBANO</span><div class="diff-dot"></div>
+    <span>+2400 MUDANZAS</span><div class="diff-dot"></div>
+    <span>PRECIO FIJO TOTAL</span><div class="diff-dot"></div>
+    <span>SIN SORPRESAS</span><div class="diff-dot"></div>
+    <span>10 AÑOS DE EXPERIENCIA</span><div class="diff-dot"></div>
+    <span>INSTALACIÓN DE AIRES</span><div class="diff-dot"></div>
+    <span>CABA Y CONURBANO</span><div class="diff-dot"></div>
+    <span>+2400 MUDANZAS</span><div class="diff-dot"></div>
+  </div>
+</div>
+
+<!-- DIFERENCIADOR PRECIO FIJO -->
+<section class="section-precio">
+  <div class="reveal">
+    <div class="section-label">Por qué elegirnos</div>
+    <h2 class="section-title">El único que te dice el precio <em>antes</em> de empezar.</h2>
+    <p class="section-body">
+      En Buenos Aires, la mayoría cobra por hora. Si la mudanza tarda más, pagás más. Con SIPSE acordamos un precio fijo total antes de arrancar. Sin reloj corriendo, sin sorpresas al final.
+    </p>
+    <a href="#presupuesto" class="btn-primary">Pedir presupuesto sin cargo →</a>
+  </div>
+
+  <div class="reveal reveal-delay-1">
+    <div class="comparativa">
+      <div class="comp-header">
+        <div>Empresa</div>
+        <div style="text-align:center">Modelo</div>
+        <div style="text-align:center">Precio</div>
+        <div style="text-align:center">Certeza</div>
+      </div>
+      <div class="comp-row">
+        <div class="comp-empresa">Arquitflet<small>Competidor</small></div>
+        <div class="comp-val" style="text-align:center;font-size:12px;">Por hora</div>
+        <div class="comp-val" style="text-align:center;font-size:12px;">$51.600/h<br><span style="color:var(--muted);font-size:10px;">mín. 3hs</span></div>
+        <div class="comp-val" style="text-align:center"><span class="tag-variable">Variable</span></div>
+      </div>
+      <div class="comp-row">
+        <div class="comp-empresa">Flet-Pack<small>Competidor</small></div>
+        <div class="comp-val" style="text-align:center;font-size:12px;">Por hora + km</div>
+        <div class="comp-val" style="text-align:center;font-size:12px;color:var(--muted);">Consultar</div>
+        <div class="comp-val" style="text-align:center"><span class="tag-variable">Sin datos</span></div>
+      </div>
+      <div class="comp-row highlight">
+        <div class="comp-empresa" style="color:var(--orange);">SIPSE<small style="color:var(--muted);">Precio fijo total</small></div>
+        <div class="comp-val" style="text-align:center;font-size:12px;">Precio fijo</div>
+        <div class="comp-val" style="text-align:center;font-size:12px;color:var(--orange);font-weight:700;">$521k – $641k</div>
+        <div class="comp-val" style="text-align:center"><span class="tag-sipse">Fijo ✓</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICIOS -->
+<section class="section-servicios" id="servicios">
+  <div class="servicios-intro reveal">
+    <div class="section-label">Qué hacemos</div>
+    <h2 class="section-title">Todo lo que necesitás, <em>en un solo llamado.</em></h2>
+  </div>
+  <div class="servicios-grid">
+    <div class="srv-card featured reveal">
+      <span class="srv-icon">🚛</span>
+      <div class="srv-title">Mudanza completa</div>
+      <div class="srv-desc">Desmontaje, embalaje, traslado, descarga y montaje. Nos ocupamos de todo.</div>
+      <div class="srv-badge">SERVICIO PRINCIPAL</div>
+    </div>
+    <div class="srv-card reveal reveal-delay-1">
+      <span class="srv-icon">📦</span>
+      <div class="srv-title">Fletes y traslados</div>
+      <div class="srv-desc">Desde un colchón hasta una carga completa. Rápido, cuidadoso, puntual.</div>
+    </div>
+    <div class="srv-card reveal reveal-delay-2">
+      <span class="srv-icon">❄️</span>
+      <div class="srv-title">Instalación de aires</div>
+      <div class="srv-desc">Instalación y desinstalación de equipos split en el mismo servicio de mudanza.</div>
+    </div>
+    <div class="srv-card reveal">
+      <span class="srv-icon">💡</span>
+      <div class="srv-title">Luminaria</div>
+      <div class="srv-desc">Desinstalación de artefactos, lámparas y apliques. Sin complicaciones.</div>
+    </div>
+    <div class="srv-card reveal reveal-delay-1">
+      <span class="srv-icon">🪟</span>
+      <div class="srv-title">Trabajos en altura</div>
+      <div class="srv-desc">Bajada de muebles por balcón, izado, trabajos que otros no hacen.</div>
+    </div>
+    <div class="srv-card reveal reveal-delay-2">
+      <span class="srv-icon">📦</span>
+      <div class="srv-title">Embalaje profesional</div>
+      <div class="srv-desc">Cuadros, vajilla, electrónica y objetos frágiles protegidos correctamente.</div>
+    </div>
+  </div>
+</section>
+
+<!-- LLAVE EN MANO -->
+<section class="section-llave">
+  <div class="reveal">
+    <div class="section-label">Servicio integral</div>
+    <h2 class="section-title">Llave en mano: entrás a tu casa <em>lista para vivir.</em></h2>
+    <p class="section-body">Ningún competidor ofrece esto: además de la mudanza, instalamos el aire, resolvemos la luminaria y dejamos todo funcionando. No necesitás buscar gremios por separado.</p>
+    <a href="https://wa.me/5491100000000?text=Hola,%20quiero%20el%20servicio%20llave%20en%20mano" target="_blank" class="btn-primary">Consultar servicio llave en mano →</a>
+  </div>
+  <div class="llave-visual reveal reveal-delay-1">
+    <div class="llave-steps">
+      <div class="llave-step">
+        <div class="llave-num">01</div>
+        <div><div class="llave-step-title">Coordinamos todo</div><div class="llave-step-desc">Una sola llamada. Te damos fecha, hora y precio fijo confirmado.</div></div>
+      </div>
+      <div class="llave-step">
+        <div class="llave-num">02</div>
+        <div><div class="llave-step-title">Embalamos y protegemos</div><div class="llave-step-desc">Tu vajilla, cuadros y electrónica embalados por profesionales.</div></div>
+      </div>
+      <div class="llave-step">
+        <div class="llave-num">03</div>
+        <div><div class="llave-step-title">Trasladamos y montamos</div><div class="llave-step-desc">Todo en su lugar, muebles armados, cajas en el cuarto correcto.</div></div>
+      </div>
+      <div class="llave-step">
+        <div class="llave-num">04</div>
+        <div><div class="llave-step-title">Instalamos el aire y la luminaria</div><div class="llave-step-desc">Split, lámparas y artefactos instalados antes de irnos.</div></div>
+      </div>
+      <div class="llave-step">
+        <div class="llave-num">05</div>
+        <div><div class="llave-step-title">Tu hogar listo para habitar</div><div class="llave-step-desc">Nos vamos cuando todo está funcionando. Sin trámites pendientes.</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SOCIAL PROOF -->
+<section class="section-prueba">
+  <div class="prueba-header reveal">
+    <div>
+      <div class="section-label">Lo que dicen nuestros clientes</div>
+      <h2 class="section-title" style="margin-bottom:0;">Reseñas <em>reales.</em></h2>
+    </div>
+    <div class="google-badge">
+      <div>
+        <div class="google-stars">⭐⭐⭐⭐⭐</div>
+        <div class="google-label">Google Reviews</div>
+      </div>
+      <div class="google-score">4.9</div>
+    </div>
+  </div>
+
+  <div class="reviews-grid">
+    <div class="review-card reveal">
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">"Vinieron puntual, armaron todo y dejaron el aire instalado. No tuve que llamar a nadie más. 10 puntos."</p>
+      <div class="review-author">Lucía M.</div>
+      <div class="review-zona">Palermo, CABA</div>
+    </div>
+    <div class="review-card reveal reveal-delay-1">
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">"El precio que me dijeron fue exactamente lo que pagué. Nada de sorpresas. Recomendable al 100%."</p>
+      <div class="review-author">Martín R.</div>
+      <div class="review-zona">Quilmes, GBA Sur</div>
+    </div>
+    <div class="review-card reveal reveal-delay-2">
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">"Tenía muebles enormes y un balcón complicado. Lo resolvieron sin drama. Los volvería a llamar sin dudar."</p>
+      <div class="review-author">Carolina B.</div>
+      <div class="review-zona">San Isidro, GBA Norte</div>
+    </div>
+  </div>
+
+  <div class="stats-row reveal">
+    <div class="stat-box">
+      <div class="stat-num">+2.400</div>
+      <div class="stat-label">Mudanzas realizadas</div>
+    </div>
+    <div class="stat-box">
+      <div class="stat-num">10</div>
+      <div class="stat-label">Años de experiencia</div>
+    </div>
+    <div class="stat-box">
+      <div class="stat-num">4.9</div>
+      <div class="stat-label">Puntaje en Google</div>
+    </div>
+    <div class="stat-box">
+      <div class="stat-num">8</div>
+      <div class="stat-label">Camiones propios</div>
+    </div>
+  </div>
+</section>
+
+<!-- ZONAS -->
+<section class="section-zonas">
+  <div class="reveal">
+    <div class="section-label">Cobertura</div>
+    <h2 class="section-title">Donde <em>operamos.</em></h2>
+  </div>
+  <div class="zonas-grid">
+    <div class="zona-pill reveal">
+      <div class="zona-name">🏙️ CABA</div>
+      <div class="zona-detail">Todos los barrios de Capital Federal</div>
+    </div>
+    <div class="zona-pill reveal reveal-delay-1">
+      <div class="zona-name">🏘️ GBA Norte</div>
+      <div class="zona-detail">San Isidro, Vicente López, Tigre, San Martín</div>
+    </div>
+    <div class="zona-pill reveal reveal-delay-2">
+      <div class="zona-name">🏘️ GBA Oeste</div>
+      <div class="zona-detail">La Matanza, Morón, Tres de Febrero, Hurlingham</div>
+    </div>
+    <div class="zona-pill reveal">
+      <div class="zona-name">🏘️ GBA Sur</div>
+      <div class="zona-detail">Lomas de Zamora, Quilmes, Avellaneda, Lanús</div>
+    </div>
+    <div class="zona-pill reveal reveal-delay-1">
+      <div class="zona-name">🛣️ Interior</div>
+      <div class="zona-detail">La Plata, Rosario, Córdoba. Consultar disponibilidad.</div>
+    </div>
+  </div>
+</section>
+
+<!-- FORM PRESUPUESTO -->
+<section class="section-form" id="presupuesto">
+  <div class="form-wrapper">
+    <div class="form-left reveal">
+      <h2>Pedí tu presupuesto <em>gratis.</em></h2>
+      <p>Completá nombre y teléfono. Te llamamos en menos de 2 horas en horario de atención para darte un precio fijo confirmado.</p>
+      <div class="response-promise">
+        🟢 &nbsp;<span><strong>Respondemos en menos de 2 horas</strong> — lunes a sábado de 8 a 20hs</span>
+      </div>
+      <div style="margin-top: 24px;">
+        <div class="urgency-bar">
+          📅 <span><strong>Agenda con cupo limitado.</strong> Consultá disponibilidad para tu fecha antes de que se ocupe.</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="form-card reveal reveal-delay-1">
+      <div class="form-row">
+        <div class="form-group">
+          <label>Tu nombre *</label>
+          <input type="text" class="form-input" id="pres-nombre" placeholder="Nombre y apellido">
+        </div>
+        <div class="form-group">
+          <label>Teléfono *</label>
+          <input type="tel" class="form-input" id="pres-tel" placeholder="11 1234-5678">
+        </div>
+      </div>
+      <button class="btn-form" onclick="enviarPresupuesto()">
+        Quiero que me llamen →
+      </button>
+      <p class="form-note">Sin cargo ni compromiso. Solo te llamamos y te damos el precio.</p>
+      <div class="wa-alt">
+        ¿Preferís escribir? <a href="https://wa.me/5491100000000?text=Hola,%20quiero%20un%20presupuesto" target="_blank">Contactanos por WhatsApp →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="section-faq">
+  <div class="reveal">
+    <div class="section-label">Preguntas frecuentes</div>
+    <h2 class="section-title">Todo lo que querés saber <em>antes de llamar.</em></h2>
+  </div>
+  <div class="faq-list reveal reveal-delay-1">
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">¿El precio es realmente fijo? ¿No hay cargos extra? <span class="faq-icon">+</span></div>
+      <div class="faq-a">Sí. El precio que acordamos antes de la mudanza es el que pagás al terminar. No cobramos por hora extra, no sumamos cargos por distancia adicional ni por más tiempo del estimado. Si hay algún imprevisto, lo hablamos antes de arrancar.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">¿Se pueden romper cosas? ¿Qué pasa si hay un daño? <span class="faq-icon">+</span></div>
+      <div class="faq-a">Trabajamos con embalaje profesional justamente para evitarlo. En el caso extraordinario de que ocurra algún daño durante el traslado, nos responsabilizamos y lo resolvemos. No te dejamos con un problema.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">¿Hacen mudanzas los fines de semana? <span class="faq-icon">+</span></div>
+      <div class="faq-a">Sí, trabajamos de lunes a sábado. Para domingos y feriados consultá disponibilidad directamente, depende de la agenda de esa semana.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">¿Necesito hacer un pago por adelantado? <span class="faq-icon">+</span></div>
+      <div class="faq-a">El presupuesto es completamente gratis y sin compromiso. Para reservar la fecha pedimos una confirmación, pero podés consultar las condiciones directamente cuando te llamemos.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">¿Pueden instalar el aire acondicionado el mismo día de la mudanza? <span class="faq-icon">+</span></div>
+      <div class="faq-a">Sí, ese es exactamente nuestro diferenciador. Coordinamos para que el mismo equipo que hace la mudanza instale el aire y resuelva la luminaria en el mismo turno. Salís de la mudanza con la casa lista para habitar.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">¿Hacen mudanzas al interior del país? <span class="faq-icon">+</span></div>
+      <div class="faq-a">Sí, hacemos traslados a La Plata, Rosario, Córdoba y otros destinos según disponibilidad. Para destinos del interior la tarifa se acuerda individualmente. Consultanos con tu fecha y origen/destino.</div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">SIPSE<span>.</span></div>
+  <div class="footer-links">
+    <a href="https://instagram.com/sys.fletes" target="_blank">Instagram</a>
+    <a href="https://facebook.com/sys.fletes" target="_blank">Facebook</a>
+    <a href="https://wa.me/5491100000000" target="_blank">WhatsApp</a>
+  </div>
+  <div class="footer-copy">© 2026 SIPSE Mudanzas · CABA · Argentina</div>
+</footer>
+
+<div class="toast" id="toast">✓ Recibido. Te llamamos en menos de 2 horas.</div>
+
+<script>
+// ─── REVEAL ON SCROLL ───────────────────────────────────────
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('visible'); }
+  });
+}, { threshold: 0.1 });
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+// ─── FAQ TOGGLE ─────────────────────────────────────────────
+function toggleFaq(el) {
+  const item = el.parentElement;
+  const isOpen = item.classList.contains('open');
+  document.querySelectorAll('.faq-item.open').forEach(i => i.classList.remove('open'));
+  if (!isOpen) item.classList.add('open');
+}
+
+// ─── FORM SUBMIT ────────────────────────────────────────────
+function enviarPresupuesto() {
+  const nombre = document.getElementById('pres-nombre').value.trim();
+  const tel = document.getElementById('pres-tel').value.trim();
+  if (!nombre || !tel) {
+    document.getElementById('pres-nombre').style.borderColor = !nombre ? 'var(--orange)' : '';
+    document.getElementById('pres-tel').style.borderColor = !tel ? 'var(--orange)' : '';
+    return;
+  }
+  // Abrir WhatsApp con los datos pre-cargados
+  const msg = encodeURIComponent(`Hola, soy ${nombre}. Quiero un presupuesto para mudanza. Mi teléfono es ${tel}.`);
+  window.open(`https://wa.me/5491100000000?text=${msg}`, '_blank');
+  // Toast
+  const toast = document.getElementById('toast');
+  toast.classList.add('show');
+  setTimeout(() => toast.classList.remove('show'), 4000);
+  document.getElementById('pres-nombre').value = '';
+  document.getElementById('pres-tel').value = '';
+}
+
+// Enter key on form
+document.getElementById('pres-tel').addEventListener('keydown', e => {
+  if (e.key === 'Enter') enviarPresupuesto();
+});
+</script>
+</body>
+</html>
